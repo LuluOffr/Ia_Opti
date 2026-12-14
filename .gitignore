@@ -25,8 +25,8 @@ yolo_runs/
 compte_rendu.md
 consignes.md
 
-# Fichiers de la Release GitHub v2.0 (modèles > 50 Mo) : téléversés à la main, pas dans Git
-release_v2.0/
+# Fichiers de la Release GitHub v2 (modèles > 50 Mo) : téléversés à la main, pas dans Git
+release_v2/
 
 # Rapport : seuls les tableaux, le guide d'annotation et les captures (pour le README) sont publiés ;
 # le reste se régénère avec tests/make_report.py, tests/report_missed_defects.py, tests/compare_localization.py

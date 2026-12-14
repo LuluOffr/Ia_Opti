@@ -30,7 +30,7 @@ Kaggle par **Ravirajsinh Dabhi** (`ravirajsinh45`) :
 Conditions d'utilisation : voir la page Kaggle du dataset.
 
 **Modèles lourds** (VGG16 59 Mo, ResNet50 97 Mo) : ils sont dans la
-[Release v2.0](https://github.com/LuluOffr/Ia_Opti/releases). Télécharger les fichiers `.keras`, `.json`,
+[Release v2](https://github.com/LuluOffr/Ia_Opti/releases/tag/v2). Télécharger les fichiers `.keras`, `.json`,
 `.eval.json` et `.val.json` et les placer dans `artifacts/`.
 
 Pour entraîner d'autres modèles ou faire l'évaluation complète, double-cliquer sur
