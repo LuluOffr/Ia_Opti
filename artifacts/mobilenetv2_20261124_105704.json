@@ -1,0 +1,101 @@
+{
+  "name": "mobilenetv2_20261124_105704",
+  "format": "keras",
+  "architecture": "MobileNetV2",
+  "classes": [
+    "def_front",
+    "ok_front"
+  ],
+  "defect_class": "def_front",
+  "defect_index": 0,
+  "crop": null,
+  "image_size": [
+    224,
+    224
+  ],
+  "interpolation": "bilinear",
+  "preprocessing": "PIL RGB -> redimensionnement PIL bilinéaire 224x224 -> float32 -> preprocess_input de l'architecture",
+  "dataset_id": "b529f00730dc457ebcf5e65fabe2257b",
+  "seed": 42,
+  "trained_at": "2026-11-24T10:57:04",
+  "train_images": 800,
+  "train_per_class": {
+    "def_front": 400,
+    "ok_front": 400
+  },
+  "val_images": 995,
+  "max_per_class": 400,
+  "epochs_requested": 10,
+  "epochs_run": 10,
+  "fine_tune": false,
+  "fine_tune_epochs": 0,
+  "class_weight": {
+    "def_front": 1.0,
+    "ok_front": 1.0
+  },
+  "threshold": 0.17408572137355804,
+  "doubt_factor": 2.0,
+  "target_recall": 0.995,
+  "val_recall_at_threshold": 0.9964539007092199,
+  "training_seconds": 172.2,
+  "total_seconds": 191.4,
+  "backbone_layer": "mobilenetv2_1.00_224",
+  "gradcam_layer": "out_relu",
+  "versions": {
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1"
+  },
+  "history": {
+    "accuracy": [
+      0.7087500095367432,
+      0.8787500262260437,
+      0.925000011920929,
+      0.9162499904632568,
+      0.9225000143051147,
+      0.9637500047683716,
+      0.9362499713897705,
+      0.9674999713897705,
+      0.9662500023841858,
+      0.9574999809265137
+    ],
+    "loss": [
+      0.6149665713310242,
+      0.28993329405784607,
+      0.19868400692939758,
+      0.17895850539207458,
+      0.17743049561977386,
+      0.12371860444545746,
+      0.12866127490997314,
+      0.10475225746631622,
+      0.08984791487455368,
+      0.09956203401088715
+    ],
+    "val_accuracy": [
+      0.8804020285606384,
+      0.909547746181488,
+      0.9356783628463745,
+      0.9467336535453796,
+      0.9608040452003479,
+      0.9577889442443848,
+      0.983919620513916,
+      0.9698492288589478,
+      0.983919620513916,
+      0.9608040452003479
+    ],
+    "val_loss": [
+      0.284307599067688,
+      0.20318908989429474,
+      0.15196937322616577,
+      0.1379801481962204,
+      0.11509891599416733,
+      0.10531206429004669,
+      0.07633614540100098,
+      0.08694826811552048,
+      0.06583908200263977,
+      0.08345667272806168
+    ]
+  },
+  "test_fingerprint": "84af3e8397e72197",
+  "val_fingerprint": "784d58567ddf66b6",
+  "fingerprint_backfilled": true
+}

@@ -1,0 +1,43 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.claude/
+.streamlit/secrets.toml
+kaggle.json
+
+# Données (dataset Kaggle, préparation, annotations) : jamais dans Git
+data/*
+!data/.gitkeep
+
+# Modèles, poids téléchargés et dossiers d'entraînement
+artifacts/*
+!artifacts/.gitkeep
+*.pt
+runs/
+yolo_runs/
+
+# Résultats temporaires
+*.tmp
+*.log
+
+# Suivi interne (non publié)
+compte_rendu.md
+consignes.md
+
+# Fichiers de la Release GitHub v2.0 (modèles > 50 Mo) : téléversés à la main, pas dans Git
+release_v2.0/
+
+# Rapport : seuls les tableaux, le guide d'annotation et les captures (pour le README) sont publiés ;
+# le reste se régénère avec tests/make_report.py, tests/report_missed_defects.py, tests/compare_localization.py
+rapport/*
+!rapport/*.md
+!rapport/*.csv
+!rapport/captures/
+!rapport/annotation/
+
+# Modèles légers FOURNIS (Prédiction et Tri d'un lot sans dataset ni entraînement) :
+# exceptions explicites, placées en dernier pour l'emporter sur les règles ci-dessus.
+!artifacts/mobilenetv2_20261124_105704.*
+!artifacts/yolo11n-cls_20261124_105740.*
+!artifacts/patchcore_20261214_135246.*

@@ -1,0 +1,6 @@
+[server]
+address = "localhost"
+maxUploadSize = 2048
+
+[browser]
+gatherUsageStats = false

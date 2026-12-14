@@ -1,0 +1,21 @@
+# Versions testées (Windows 11, Python 3.12, sans GPU).
+# Installer d'abord PyTorch, au choix :
+#   - CPU (≈ 200 Mo, toutes machines) :
+#     python -m pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+#   - GPU NVIDIA (≈ 2,5–3 Go, pilote compatible CUDA 13.2 ou plus ; accélère YOLO uniquement) :
+#     python -m pip install torch==2.15.0+cu132 torchvision==0.29.2+cu132 --index-url https://download.pytorch.org/whl/cu132
+# puis : python -m pip install -r requirements.txt
+streamlit==1.67.0
+tensorflow==2.21.0
+keras==3.15.1
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.218
+kagglehub==1.0.3
+scikit-learn==1.9.1
+scipy==1.18.1
+numpy==2.5.4
+pillow==13.0.0
+matplotlib==3.11.2
+seaborn==0.13.2
+pandas==3.1.1

@@ -1,0 +1,67 @@
+{
+  "name": "patchcore_20261214_135246",
+  "format": "patchcore",
+  "architecture": "PatchCore",
+  "classes": [
+    "def_front",
+    "ok_front"
+  ],
+  "defect_class": "def_front",
+  "defect_index": 0,
+  "crop": null,
+  "image_size": [
+    224,
+    224
+  ],
+  "interpolation": "bilinear",
+  "preprocessing": "PIL RGB -> redimensionnement PIL bilinéaire 224x224 -> /255 -> normalisation ImageNet (torchvision)",
+  "dataset_id": "d7aa59b720e0461395884d4be99cbe9c",
+  "test_fingerprint": "84af3e8397e72197",
+  "val_fingerprint": "784d58567ddf66b6",
+  "seed": 42,
+  "train_seed": 42,
+  "split_seed": 42,
+  "sample_seed": 42,
+  "trained_at": "2026-12-14T13:52:46",
+  "train_images": 400,
+  "train_per_class": {
+    "ok_front": 400,
+    "def_front": 0
+  },
+  "trained_on": "pièces bonnes uniquement",
+  "val_images": 995,
+  "max_per_class": 400,
+  "epochs_requested": 0,
+  "epochs_run": 0,
+  "fine_tune": false,
+  "fine_tune_epochs": 0,
+  "class_weight": null,
+  "backbone": "wide_resnet50_2",
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "embed_dim": 384,
+  "bank_size": 16384,
+  "patches_per_image_kept": 784,
+  "coreset_ratio": 0.1,
+  "calibration": {
+    "a": 69.73044915578893,
+    "b": -33.851343838530276
+  },
+  "map_sigma": 4,
+  "threshold": 0.05624268547402755,
+  "raw_threshold": 0.4450157880783081,
+  "doubt_factor": 2.0,
+  "target_recall": 0.995,
+  "val_recall_at_threshold": 0.9964539007092199,
+  "val_auc": 0.981619522469599,
+  "training_seconds": 132.6,
+  "training_device": "GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU)",
+  "total_seconds": 155.0,
+  "versions": {
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132"
+  },
+  "history": {}
+}

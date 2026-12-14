@@ -1,0 +1,3 @@
+# Facultatif : captures d'écran automatiques du rapport (python -m tests.capture_pages).
+# Puis : python -m playwright install chromium   (≈ 150 Mo)
+playwright==1.66.0
