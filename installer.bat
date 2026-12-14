@@ -28,7 +28,7 @@ echo Installation des autres bibliotheques ...
 if errorlevel 1 goto erreur
 echo.
 echo Telechargement des modeles VGG16 et ResNet50 (Release GitHub v2, environ 450 Mo) ...
-call telecharger_modeles.bat nopause
+call "%~dp0telecharger_modeles.bat" nopause
 if errorlevel 1 (
   echo ATTENTION : des modeles n'ont pas pu etre telecharges. L'application fonctionne
   echo avec les modeles legers ; relancez telecharger_modeles.bat plus tard pour completer.
