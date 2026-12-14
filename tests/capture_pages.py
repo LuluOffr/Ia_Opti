@@ -5,7 +5,9 @@
 Nécessite Playwright + Chromium (python -m pip install playwright ; python -m playwright install chromium).
 Le script démarre Streamlit sur un port libre, ouvre chaque page dans Chromium sans fenêtre, effectue les
 actions utiles (choix du modèle, envoi d'une pièce défectueuse et d'une bonne, tri d'un petit lot) puis
-enregistre les captures. À relancer après chaque évolution de l'app.
+enregistre les captures. Les pages sont ouvertes avec `?intro=0` (sans l'intro vidéo) ; 4 images de l'intro
+(début, impact, icône, passage vers l'app) et l'Accueil en 1920×1080 sont capturés à part.
+À relancer après chaque évolution de l'app.
 """
 import argparse
 import socket
@@ -75,6 +77,35 @@ def shot(page, name: str, height: int | None = None) -> None:
     print(f"  {path.relative_to(ROOT_DIR)}")
 
 
+# Instants de la vidéo d'intro capturés (secondes), choisis sur la vidéo de Kevin Downey Junior (static/intro.mp4).
+INTRO_FRAMES = (("intro_1_debut", 0.6), ("intro_2_impact", 1.95), ("intro_3_icone", 4.6), ("intro_4_passage", 5.8))
+
+
+def capture_intro(browser, base: str) -> None:
+    """4 images de l'intro telle que l'app la joue (1920×1080), puis l'Accueil en 1920×1080 (pour l'auteur
+    de l'intro, qui doit finir la vidéo sur ce fond). La vidéo est mise en pause à chaque instant voulu."""
+    page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+    page.goto(f"{base}/")
+    page.wait_for_function("() => { const v = document.querySelector('.qc-intro video'); return v && v.readyState >= 2; }",
+                           timeout=30000)
+    page.evaluate("() => { const el = document.querySelector('.qc-intro'); el.style.animation = 'none'; "
+                  "el.querySelector('video').pause(); }")
+    for name, second in INTRO_FRAMES:
+        page.evaluate("""(t) => new Promise(done => { const v = document.querySelector('.qc-intro video');
+            v.addEventListener('seeked', () => requestAnimationFrame(() => done()), {once: true}); v.currentTime = t; })""",
+                      second)
+        path = OUT_DIR / f"{name}.png"
+        page.screenshot(path=str(path))
+        print(f"  {path.relative_to(ROOT_DIR)}")
+    page.keyboard.press("Escape")
+    page.goto(f"{base}/?intro=0")
+    wait_idle(page, 2)
+    path = OUT_DIR / "0_accueil_1920x1080.png"
+    page.screenshot(path=str(path))
+    print(f"  {path.relative_to(ROOT_DIR)}")
+    page.close()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="resnet50_20261124_105318.keras",
@@ -96,10 +127,11 @@ def main() -> int:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            capture_intro(browser, base)
             for name, path, height in (("0_accueil", "", 1100), ("1_donnees", "Donnees", 1000),
                                        ("2_preparation", "Preparation", 1000), ("3_entrainement", "Entrainement", 1700),
-                                       ("4_evaluation", "Evaluation", 2600)):
-                page.goto(f"{base}/{path}")
+                                       ("4_evaluation", "Evaluation", 2600), ("7_annotation", "Annotation", 1600)):
+                page.goto(f"{base}/{path}?intro=0")
                 wait_idle(page, 2)
                 if path == "Evaluation":
                     box = page.locator('[data-testid="stMain"] [data-testid="stSelectbox"]').first
@@ -113,7 +145,7 @@ def main() -> int:
                 tag = Path(model).stem.split("_")[0]
                 for kind, image in (("defaut", DEFECT_IMAGE), ("bonne", GOOD_IMAGE)):
                     page.set_viewport_size({"width": 1440, "height": 1000})
-                    page.goto(f"{base}/Prediction")
+                    page.goto(f"{base}/Prediction?intro=0")
                     wait_idle(page)
                     select_model(page, model)
                     page.set_input_files('[data-testid="stFileUploader"] input[type="file"]', str(image))
@@ -121,7 +153,7 @@ def main() -> int:
                     shot(page, f"5_prediction_{kind}_{tag}", 1500)
 
             page.set_viewport_size({"width": 1440, "height": 1000})
-            page.goto(f"{base}/Tri_lot")
+            page.goto(f"{base}/Tri_lot?intro=0")
             wait_idle(page)
             select_model(page, args.model)
             page.set_input_files('[data-testid="stFileUploader"] input[type="file"]', [str(p) for p in lot])

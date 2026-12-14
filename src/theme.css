@@ -1,0 +1,271 @@
+/* Thème clair « Liquid Glass » : fond blanc cassé à taches douces, verre blanc translucide, accent bleu.
+   Injecté par src/theme.py. Lisibilité d'abord : textes ≥ AA, images et tableaux sur fond net. */
+:root {
+  --qc-blue: #0A84FF;          /* accent (curseurs, focus, icônes) */
+  --qc-blue-text: #0060BF;     /* bleu pour du texte sur fond clair (≥ 4,5:1 partout) */
+  --qc-blue-button: #0071E3;   /* fond des boutons principaux (texte blanc AA) */
+  --qc-ink: #1D1D1F;           /* texte principal */
+  --qc-ink-2: #424245;         /* texte secondaire fort */
+  --qc-muted: #5E5E63;         /* texte secondaire (≥ 4,5:1 même sur les taches de couleur) */
+  --qc-green: #1C7533;
+  --qc-red: #C2000F;
+  --qc-orange: #B32D00;
+  --qc-glass: rgba(255, 255, 255, 0.55);
+  --qc-glass-hover: rgba(255, 255, 255, 0.72);
+  --qc-glass-line: rgba(255, 255, 255, 0.75);
+  --qc-blur: blur(28px) saturate(180%);
+  --qc-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(31, 38, 68, 0.05),
+               0 16px 40px -16px rgba(31, 38, 68, 0.18);
+  --qc-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 4px rgba(31, 38, 68, 0.06),
+                     0 22px 50px -18px rgba(31, 38, 68, 0.26);
+  --qc-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Fond : blanc cassé et taches de couleur floues, fixes (le verre a besoin d'un fond) ---------- */
+.stApp {
+  color: var(--qc-ink);
+  background:
+    radial-gradient(42vw 38vw at 8% 4%, rgba(10, 132, 255, 0.16), transparent 70%),
+    radial-gradient(38vw 34vw at 92% 10%, rgba(175, 130, 255, 0.18), transparent 70%),
+    radial-gradient(44vw 36vw at 78% 96%, rgba(255, 170, 130, 0.20), transparent 70%),
+    radial-gradient(30vw 28vw at 22% 88%, rgba(120, 200, 255, 0.12), transparent 70%),
+    #F5F5F7;
+  background-attachment: fixed;
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stDecoration"] { display: none; }
+[data-testid="stMainBlockContainer"] { padding-top: 3.2rem; max-width: 1280px; }
+/* Apparition douce : opacité seulement (pas de transform, pour ne pas casser les calques position:fixed) */
+[data-testid="stMainBlockContainer"] { animation: qc-fade .45s var(--qc-ease) both; }
+@keyframes qc-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Typographie ---------- */
+h1, h2, h3, h4 { letter-spacing: -0.022em; color: var(--qc-ink); }
+h1 { font-size: 2.6rem !important; }
+[data-testid="stCaptionContainer"], .stCaption { color: var(--qc-muted) !important; }
+
+/* ---------- Barre latérale flottante en verre ---------- */
+section[data-testid="stSidebar"] {
+  width: 344px !important; min-width: 344px !important;
+  margin: 12px 0 12px 12px; height: calc(100vh - 24px) !important;
+  border-radius: 26px; overflow: hidden;
+  background: rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: var(--qc-blur); -webkit-backdrop-filter: var(--qc-blur);
+  border: 1px solid var(--qc-glass-line) !important;
+  box-shadow: var(--qc-shadow);
+}
+section[data-testid="stSidebar"] > div { background: transparent !important; }
+[data-testid="stSidebarNav"] a { border-radius: 12px; transition: background .2s var(--qc-ease); }
+[data-testid="stSidebarNav"] a span { color: var(--qc-ink-2); }
+[data-testid="stSidebarNav"] a:hover { background: rgba(255, 255, 255, 0.7); }
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 14px -6px rgba(31, 38, 68, 0.22);
+}
+[data-testid="stSidebarNav"] a[aria-current="page"] span { color: var(--qc-ink); font-weight: 600; }
+[data-testid="stSidebarNav"] a[aria-current="page"] [data-testid="stIconMaterial"] { color: var(--qc-blue); }
+[data-testid="stNavSectionHeader"] {
+  text-transform: uppercase; letter-spacing: .12em; font-size: .68rem !important; color: var(--qc-muted);
+}
+[data-testid="stSidebarLogo"], [data-testid="stLogo"] { height: 44px !important; max-width: 250px; }
+
+/* « Revoir l'intro » : discret, tout en bas de la barre latérale (la colonne de la barre s'étire) */
+[data-testid="stSidebarContent"] { display: flex; flex-direction: column; }
+[data-testid="stSidebarUserContent"] { flex: 1 0 auto; display: flex; flex-direction: column; }
+[data-testid="stSidebarUserContent"] > div { flex: 1 0 auto; display: flex; flex-direction: column; }
+.st-key-qc_replay { order: 9999; margin-top: auto; padding-top: 1.2rem; }
+.st-key-qc_replay button {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  color: var(--qc-muted) !important; font-weight: 500 !important; font-size: .82rem; padding: .2rem .4rem;
+  min-height: 0;
+}
+.st-key-qc_replay button:hover { color: var(--qc-blue-text) !important; transform: none !important; }
+.st-key-qc_replay button p { font-size: .82rem; }
+
+/* ---------- Verre : cartes, métriques, expanders, zone de dépôt, conteneurs à bordure ---------- */
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"]),
+[data-testid="stMetric"],
+[data-testid="stExpander"] details,
+[data-testid="stFileUploaderDropzone"],
+.qc-card, .qc-decision {
+  background: var(--qc-glass);
+  backdrop-filter: var(--qc-blur); -webkit-backdrop-filter: var(--qc-blur);
+  border: 1px solid var(--qc-glass-line) !important;
+  border-radius: 20px;
+  box-shadow: var(--qc-shadow);
+  transition: background .25s var(--qc-ease), box-shadow .25s var(--qc-ease), transform .25s var(--qc-ease);
+}
+[data-testid="stMetric"]:hover, .qc-card:hover, [data-testid="stFileUploaderDropzone"]:hover {
+  background: var(--qc-glass-hover); box-shadow: var(--qc-shadow-hover);
+}
+[data-testid="stMetric"] { padding: 1rem 1.2rem; }
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p { color: var(--qc-muted); }
+[data-testid="stMetricValue"] {
+  font-weight: 650; letter-spacing: -0.02em; font-size: 1.85rem !important; color: var(--qc-ink);
+}
+[data-testid="stFileUploaderDropzone"] { padding: 1.6rem; border-style: dashed !important; border-color: rgba(0, 0, 0, .16) !important; }
+[data-testid="stFileUploaderDropzone"]:hover { border-color: var(--qc-blue) !important; }
+
+/* ---------- Boutons-pilules en verre ; bouton principal bleu plein ---------- */
+.stButton > button, .stDownloadButton > button, [data-testid="stPageLink"] a {
+  font-weight: 600; color: var(--qc-ink);
+  background: var(--qc-glass);
+  backdrop-filter: var(--qc-blur); -webkit-backdrop-filter: var(--qc-blur);
+  border: 1px solid var(--qc-glass-line); box-shadow: var(--qc-shadow);
+  transition: transform .2s var(--qc-ease), box-shadow .2s var(--qc-ease), background .2s;
+}
+.stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stPageLink"] a:hover {
+  background: var(--qc-glass-hover); box-shadow: var(--qc-shadow-hover); transform: translateY(-1px);
+  color: var(--qc-ink);
+}
+.stButton > button[kind="primary"], .stDownloadButton > button[kind="primary"] {
+  color: #fff; border: none;
+  background: linear-gradient(180deg, var(--qc-blue-button), #0060C7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 24px -10px rgba(0, 113, 227, .7);
+}
+.stButton > button[kind="primary"]:hover { color: #fff; background: linear-gradient(180deg, #0077ED, #0066D6); }
+.stButton > button:disabled { opacity: .55; transform: none; }
+
+/* Liens d'action de l'accueil */
+[data-testid="stPageLink"] a { justify-content: center; padding: .65rem 1.2rem; border-radius: 999px; }
+[data-testid="stPageLink"] a p { font-weight: 600; color: inherit; }
+[data-testid="stColumn"]:first-child [data-testid="stPageLink"] a {
+  color: #fff; border: none;
+  background: linear-gradient(180deg, var(--qc-blue-button), #0060C7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 24px -10px rgba(0, 113, 227, .7);
+}
+[data-testid="stColumn"]:first-child [data-testid="stPageLink"] a [data-testid="stIconMaterial"] { color: #fff; }
+
+/* ---------- Onglets : contrôle segmenté ---------- */
+.stTabs [role="tablist"] {
+  gap: 4px; padding: 4px; width: fit-content; border-radius: 14px;
+  background: rgba(118, 118, 128, 0.12); border: none !important; box-shadow: none;
+}
+.stTabs [role="tablist"]::after, .stTabs [role="tablist"]::before, .stTabs .react-aria-SelectionIndicator { display: none; }
+.stTabs [data-testid="stTab"] {
+  border-radius: 10px; padding: 6px 16px; height: auto; border: none !important;
+  color: var(--qc-ink-2); transition: background .2s var(--qc-ease), box-shadow .2s;
+}
+.stTabs [data-testid="stTab"][aria-selected="true"] {
+  background: #fff; color: var(--qc-ink); box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .04);
+}
+.stTabs [data-testid="stTab"] p { color: inherit; font-weight: 500; }
+.stTabs [data-testid="stTab"][aria-selected="true"] p { font-weight: 600; }
+
+/* ---------- Fond net : images, tableaux, graphiques (jamais de verre derrière des chiffres) ---------- */
+[data-testid="stImage"] img { border-radius: 14px; background: #fff; }
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+  background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #E5E5EA;
+}
+[data-testid="stArrowVegaLiteChart"], [data-testid="stVegaLiteChart"], [data-testid="stPyplot"] {
+  background: #fff; border-radius: 16px; padding: .6rem; border: 1px solid #E5E5EA;
+}
+[data-testid="stAlert"] > div { border-radius: 14px; }
+
+/* ---------- Réfraction (option, Chrome/Edge seulement : classe posée par le script de theme.py) ---------- */
+html.qc-refract section[data-testid="stSidebar"] {
+  backdrop-filter: url(#qc-glass-refraction) blur(28px) saturate(180%);
+}
+html.qc-refract .stButton > button:not([kind="primary"]) {
+  backdrop-filter: url(#qc-glass-refraction) blur(20px) saturate(180%);
+}
+
+/* ---------- Composants maison (src/theme.py) ---------- */
+.qc-eyebrow {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--qc-blue-text); margin-bottom: .35rem;
+}
+.qc-eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--qc-blue); box-shadow: 0 0 0 3px rgba(10, 132, 255, .18);
+}
+.qc-title {
+  font-size: clamp(2rem, 3.4vw, 2.8rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.08;
+  margin: 0 0 .5rem 0; color: var(--qc-ink);
+}
+.qc-sub { color: var(--qc-muted); font-size: 1.06rem; max-width: 760px; margin-bottom: 1.6rem; line-height: 1.55; }
+.qc-sub b { color: var(--qc-ink); }
+
+.qc-hero { padding: 2.4rem 0 1.2rem; }
+.qc-hero .qc-title { font-size: clamp(2.6rem, 5vw, 4rem); }
+.qc-gradient {
+  background: linear-gradient(90deg, #0066CC, #0A6CF0 50%, #5E5CE6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.qc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 1rem 0 1.6rem; }
+.qc-card { position: relative; padding: 1.3rem 1.3rem 1.2rem; }
+.qc-card:hover { transform: translateY(-2px); }
+.qc-card .qc-ico { font-size: 1.5rem; margin-bottom: .6rem; display: block; }
+.qc-card h4 { margin: 0 0 .3rem 0; font-size: 1.05rem; font-weight: 600; color: var(--qc-ink); }
+.qc-card p { margin: 0; color: var(--qc-muted); font-size: .92rem; line-height: 1.5; }
+.qc-card p b { color: var(--qc-ink-2); }
+.qc-card .qc-num { font-size: .72rem; color: var(--qc-blue-text); font-weight: 600; letter-spacing: .1em; }
+
+/* Bandeau de décision */
+.qc-decision {
+  --c: var(--qc-blue);
+  position: relative; overflow: hidden; border-radius: 26px; padding: 1.6rem 1.8rem;
+  background:
+    radial-gradient(520px 180px at 0% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%),
+    rgba(255, 255, 255, 0.62);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, white) !important;
+  display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap;
+  animation: qc-fade .5s var(--qc-ease) both;
+}
+.qc-decision .qc-orb {
+  width: 64px; height: 64px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; font-size: 1.9rem; font-weight: 700; color: #fff;
+  background: radial-gradient(circle at 30% 28%, color-mix(in srgb, var(--c) 70%, white), var(--c) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 6px color-mix(in srgb, var(--c) 14%, transparent),
+              0 12px 30px -8px color-mix(in srgb, var(--c) 70%, transparent);
+}
+.qc-decision .qc-label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--qc-muted); }
+.qc-decision .qc-verdict { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.03em; color: var(--c); line-height: 1.1; }
+.qc-decision .qc-gauge { flex: 1 1 280px; min-width: 240px; }
+.qc-gauge .qc-track {
+  position: relative; height: 10px; border-radius: 99px; margin: .55rem 0 .35rem;
+  background: linear-gradient(90deg, #34C759, #FF9F0A 50%, #FF3B30);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .15);
+}
+.qc-gauge .qc-zone {
+  position: absolute; top: -5px; bottom: -5px; border-radius: 6px;
+  border: 1.5px dashed rgba(29, 29, 31, .55); background: rgba(255, 255, 255, .35);
+}
+.qc-gauge .qc-dot {
+  position: absolute; top: 50%; width: 20px; height: 20px; border-radius: 50%;
+  transform: translate(-50%, -50%); background: #fff;
+  box-shadow: 0 0 0 4px var(--c), 0 4px 12px rgba(0, 0, 0, .25);
+}
+.qc-gauge .qc-scale { display: flex; justify-content: space-between; font-size: .74rem; color: var(--qc-muted); }
+.qc-gauge .qc-p { font-size: 1rem; color: var(--qc-muted); }
+.qc-gauge .qc-p b { color: var(--qc-ink); font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+
+.qc-section { margin: 2rem 0 .6rem; display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+.qc-section h3 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; color: var(--qc-ink); }
+.qc-section span { color: var(--qc-muted); font-size: .92rem; }
+
+/* ---------- Intro vidéo (src/theme.py : intro_overlay) ---------- */
+/* Le repère de l'intro ne prend aucune place dans la page ; le calque lui-même est posé dans body. */
+[data-testid="stElementContainer"]:has(.qc-intro-anchor) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; opacity: 0; pointer-events: none; }
+.qc-intro {
+  position: fixed; inset: 0; z-index: 2147483000; background: #fff; cursor: pointer;
+  animation: qc-fade .25s ease both;
+}
+.qc-intro video { width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
+.qc-intro.qc-intro--out { animation: qc-intro-out .4s ease forwards; }
+@keyframes qc-intro-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.qc-intro-skip {
+  position: absolute; right: 28px; bottom: 28px; padding: .55rem 1.1rem; border-radius: 999px;
+  font: 600 .9rem/1 "Segoe UI Variable Text", -apple-system, "Segoe UI", sans-serif; color: #fff;
+  /* Verre teinté : lisible sur la vidéo sombre comme sur la fin blanche. */
+  background: rgba(29, 29, 31, .65); border: 1px solid rgba(255, 255, 255, .45);
+  backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 8px 24px -10px rgba(0, 0, 0, .5);
+  cursor: pointer; text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+.qc-intro-skip:hover { background: rgba(29, 29, 31, .8); }
+/* Moins d'animations : le script ne pose pas l'intro automatique (« Revoir l'intro » reste possible). */
+@media (prefers-reduced-motion: reduce) { .qc-intro { animation: none; } }

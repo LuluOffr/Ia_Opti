@@ -8,8 +8,10 @@ from src.schemas import TrainingConfig
 from src.services import jobs
 from src.services.architectures import ALL_ARCHITECTURES, PATCHCORE_ARCHITECTURE, YOLO_ARCHITECTURE
 from src.services.decision import doubt_factor, find_defect_class
+from src.theme import page_header
 
-st.title("3 · Entraînement")
+page_header("Atelier IA · Étape 3", "Entraînement",
+            "Choisissez une architecture et lancez l’apprentissage ; la progression s’affiche en direct.")
 manifest = load_prepared()
 if manifest is None:
     st.info("Créez d’abord le split dans la page Préparation.")

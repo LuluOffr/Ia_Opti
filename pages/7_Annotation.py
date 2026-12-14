@@ -8,8 +8,10 @@ import streamlit as st
 from src.config import ROOT_DIR
 from src.services.detection import (candidates_dir, dataset_status, det_dir, detection_job, detector_info,
                                     latest_detector, start_detection_training)
+from src.theme import page_header
 
-st.title("7 · Annotation assistée et détection des défauts")
+page_header("Atelier IA", "Annotation assistée",
+            "Préparez des cadres candidats, validez-les, puis entraînez un détecteur qui donne le type de défaut.")
 st.write("Objectif : passer de « la pièce est-elle bonne ? » à « **où** est le défaut, et **lequel** ? ». "
          "Le dataset ne contient aucun cadre : l’équipe les dessine, l’IA propose seulement des candidats.")
 st.warning("Les cadres automatiques (PatchCore ou Grad-CAM) ne sont **jamais** la vérité : ils servent à gagner "

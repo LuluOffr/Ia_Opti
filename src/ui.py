@@ -7,8 +7,10 @@ import streamlit as st
 from src.repositories.artifacts import ModelBundle, crop_from_metadata, list_models, load_model_bundle
 from src.schemas import ACCEPTED, HUMAN_CHECK, REJECTED
 from src.services.decision import doubt_bounds, doubt_factor
+from src.theme import section
 
-DECISION_STYLE = {ACCEPTED: ("#1e8e3e", "✅"), REJECTED: ("#d93025", "⛔"), HUMAN_CHECK: ("#e8710a", "👁️")}
+# Vert, rouge et orange assombris : contraste AA (≥ 4,5:1) sur le fond clair, taches de couleur comprises.
+DECISION_STYLE = {ACCEPTED: ("#1C7533", "✓"), REJECTED: ("#C2000F", "✕"), HUMAN_CHECK: ("#B32D00", "?")}
 
 
 @st.cache_resource(max_entries=3, show_spinner="Chargement du modèle…")
@@ -122,7 +124,7 @@ def show_detection(source, key: str) -> None:
     if detector is None:
         return
     info = detector_info(detector)
-    st.markdown("#### Type de défaut (détection YOLO11n entraînée sur les annotations de l’équipe)")
+    section("Type de défaut", "détection YOLO11n entraînée sur les annotations de l’équipe")
     if info.get("annotations_factices"):
         st.error("Modèle entraîné sur des annotations FACTICES : affichage de démonstration sans valeur.")
     conf = st.slider("Confiance minimale", 0.05, 0.95, 0.25, 0.05, key=f"conf_{key}")
@@ -139,9 +141,18 @@ def show_detection(source, key: str) -> None:
         right.caption("Aucun défaut détecté au-dessus de ce seuil de confiance.")
 
 
-def decision_banner(decision: str, p_defect: float) -> None:
+def decision_banner(decision: str, p_defect: float, low: float | None = None, high: float | None = None) -> None:
+    """Carte de décision : pastille lumineuse, verdict, jauge P(défaut) avec la zone de doute [low, high]."""
     color, icon = DECISION_STYLE[decision]
-    st.markdown(f"<div style='background:{color};color:white;padding:1.2rem;border-radius:0.6rem;"
-                f"text-align:center;font-size:2.2rem;font-weight:700'>{icon} {decision}</div>"
-                f"<p style='text-align:center;font-size:1.2rem;margin-top:0.5rem'>P(défaut) = "
-                f"<b>{p_defect:.3f}</b></p>", unsafe_allow_html=True)
+    zone = (f"<div class='qc-zone' style='left:{low:.1%};width:{max(high - low, 0.004):.1%}'></div>"
+            if low is not None and high is not None else "")
+    st.html(f"""
+<div class='qc-decision' style='--c:{color}'>
+  <div class='qc-orb'>{icon}</div>
+  <div><div class='qc-label'>Décision</div><div class='qc-verdict'>{decision}</div></div>
+  <div class='qc-gauge'>
+    <div class='qc-p'>P(défaut) <b>{p_defect:.3f}</b></div>
+    <div class='qc-track'>{zone}<div class='qc-dot' style='left:{min(max(p_defect, 0), 1):.1%}'></div></div>
+    <div class='qc-scale'><span>0 · conforme</span><span>zone de doute en pointillés</span><span>1 · défaut</span></div>
+  </div>
+</div>""")

@@ -7,8 +7,10 @@ from src.repositories.workspace import load_prepared, load_source
 from src.schemas import CropConfig
 from src.services import jobs
 from src.services.preprocessing import prepare_dataset, preview_image
+from src.theme import page_header
 
-st.title("2 · Préparation")
+page_header("Atelier IA · Étape 2", "Préparation",
+            "Découpez le dataset en jeux d’entraînement, de validation et de test.")
 summary = load_source()
 if not summary:
     st.info("Importez d’abord un dataset dans la page Données.")

@@ -12,8 +12,26 @@ PAGES = ["app.py", "pages/0_Accueil.py", "pages/1_Donnees.py", "pages/2_Preparat
          "pages/4_Evaluation.py", "pages/5_Prediction.py", "pages/6_Tri_lot.py", "pages/7_Annotation.py"]
 
 
-def main() -> int:
+def theme_test() -> int:
+    """Le nettoyeur HTML de Streamlit (DOMPurify) supprime une balise <style> ou <script> entière si son texte
+    contient « < » suivi d'une lettre, de « / » ou de « ! » : le thème ou l'intro disparaîtraient sans erreur."""
+    import re
+
+    from src import theme
+
+    blocks = {"src/theme.css": theme.CSS_FILE.read_text(encoding="utf-8"),
+              "script de l'intro": theme._INTRO_SCRIPT.split("<script>", 1)[1].rsplit("</script>", 1)[0],
+              "script de réfraction": theme._REFRACTION.split("<script>", 1)[1].rsplit("</script>", 1)[0]}
     failures = 0
+    for name, text in blocks.items():
+        bad = re.findall(r".{0,20}<[/\w!].{0,20}", text)
+        failures += bool(bad)
+        print(f"{'ÉCHEC' if bad else 'OK   '} {name} sans motif « <balise » {bad or ''}")
+    return failures
+
+
+def main() -> int:
+    failures = theme_test()
     for page in PAGES:
         app = AppTest.from_file(str(ROOT / page), default_timeout=180).run()
         problems = [str(e.value) for e in app.exception] + [str(e.value) for e in app.error]

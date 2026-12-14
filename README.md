@@ -8,20 +8,37 @@ d'annotation assistée prépare l'entraînement d'un **détecteur YOLO11n** qui 
 
 ## Démarrage rapide (Windows)
 
-Il faut seulement **Python 3.12** ([python.org](https://www.python.org/downloads/), cocher « Add python.exe to PATH »).
+Il faut seulement **Python 3.12** ([python.org](https://www.python.org/downloads/), cocher « Add python.exe
+to PATH ») et une connexion internet.
 
-1. Télécharger le projet : bouton vert **Code → Download ZIP**, puis extraire le dossier (ou `git clone`).
-2. Double-cliquer sur **`installer.bat`** (une seule fois, 10 à 20 min, environ 3 Go installés dans `.venv`).
-3. Double-cliquer sur **`lancer.bat`** : l'application s'ouvre dans le navigateur.
+1. **Cloner** le dépôt : `git clone https://github.com/LuluOffr/Ia_Opti.git` (ou bouton vert
+   **Code → Download ZIP**, puis extraire le dossier).
+2. Double-cliquer sur **`installer.bat`** (une seule fois, 10 à 20 min, environ 3,5 Go) : il crée `.venv`,
+   installe les bibliothèques puis **télécharge les modèles lourds** de la
+   [Release v2](https://github.com/LuluOffr/Ia_Opti/releases/tag/v2) dans `artifacts/`
+   (`telecharger_modeles.bat`, environ 450 Mo ; à relancer seul en cas de coupure : les fichiers déjà
+   complets ne sont pas retéléchargés).
+3. **Seulement pour entraîner ou évaluer** : double-cliquer sur **`telecharger_dataset.bat`**. Il télécharge
+   le dataset Kaggle (≈ 120 Mo), le prépare comme pour les résultats publiés (400 images par classe,
+   seed 42) et vérifie les empreintes du test (`84af3e8397e72197`) et de la validation (`784d58567ddf66b6`).
+   Les pages **Prédiction**, **Tri d'un lot** et **Annotation** n'en ont pas besoin.
+4. Double-cliquer sur **`lancer.bat`** : l'application s'ouvre dans le navigateur, après une courte vidéo
+   d'introduction (touche Échap ou clic pour la passer ; bouton « Revoir l'intro » en bas du menu).
 
-**Modèles fournis** dans `artifacts/` : les pages **Prédiction** et **Tri d'un lot** marchent tout de suite,
-sans dataset ni entraînement.
+**Modèles** : les 13 modèles du tableau de comparaison sont disponibles après `installer.bat`.
 
-| Modèle | Fichier | Taille | Remarque |
+| Modèle | Fichiers | Taille | Où |
 |---|---|---|---|
-| MobileNetV2 | `mobilenetv2_20261124_105704.keras` | 10,9 Mo | Grad-CAM et cadres |
-| YOLO11n-cls | `yolo11n-cls_20261124_105740.pt` | 3,2 Mo | le plus rapide, pas de carte |
-| PatchCore | `patchcore_20261214_135246.pt` | 12,6 Mo | carte d'anomalie et cadres ; télécharge une fois WideResNet50 (≈ 130 Mo) ; lent sans GPU (quelques secondes par pièce) |
+| MobileNetV2 | `mobilenetv2_20261124_105704` | 10,9 Mo | dépôt (`artifacts/`) |
+| YOLO11n-cls | `yolo11n-cls_20261124_105740` + 4 seeds (`_102612`, `_131543`, `_132745`, `_134015`) | 3,2 Mo chacun | dépôt |
+| PatchCore | `patchcore_20261214_135246` (GPU) et `_141543` (CPU) | 12,6 Mo chacun | dépôt |
+| VGG16 | `vgg16_20261124_102521` | 59,5 Mo | Release v2 |
+| ResNet50 | `resnet50_20261124_105318` + 3 seeds (`_131456`, `_132700`, `_133935`) | 97,1 Mo chacun | Release v2 |
+
+Chaque modèle a son fichier de poids (`.keras` ou `.pt`), ses métadonnées (`.json`), son évaluation sur le
+test (`.eval.json`) et, pour la plupart, ses scores de validation (`.val.json`, utilisés par le vote).
+PatchCore télécharge une seule fois les poids WideResNet50 (≈ 130 Mo) et reste lent sans GPU (quelques
+secondes par pièce).
 
 **Images d'exemple** dans `exemples/` : 4 pièces défectueuses (`cast_def_…`) et 4 conformes (`cast_ok_…`).
 Elles viennent du jeu de test du dataset *Casting product image data for quality inspection*, publié sur
@@ -29,12 +46,8 @@ Kaggle par **Ravirajsinh Dabhi** (`ravirajsinh45`) :
 <https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product>.
 Conditions d'utilisation : voir la page Kaggle du dataset.
 
-**Modèles lourds** (VGG16 59 Mo, ResNet50 97 Mo) : ils sont dans la
-[Release v2](https://github.com/LuluOffr/Ia_Opti/releases/tag/v2). Télécharger les fichiers `.keras`, `.json`,
-`.eval.json` et `.val.json` et les placer dans `artifacts/`.
-
-Pour entraîner d'autres modèles ou faire l'évaluation complète, double-cliquer sur
-**`telecharger_dataset.bat`**, puis indiquer le dossier affiché dans la page **Données** de l'application.
+**Vidéo d'introduction** : réalisée par **Kevin Downey Junior** (`static/intro.mp4`, image d'attente
+`static/intro_poster.jpg`) ; voir [outils/intro/README.md](outils/intro/README.md).
 
 ### Aperçu
 
@@ -243,8 +256,11 @@ Ordres de grandeur sur cette machine pour un entraînement **complet** (5 638 im
   `interface_diagnostic.py` (ancienne interface de bureau).
 - `rapport/` : matériel pour le rapport (tableaux, figures, captures, guide d'annotation) ; `exemples/` :
   images de test ; `docs/` : notice d'utilisation.
-- `installer.bat`, `lancer.bat`, `telecharger_dataset.bat` : installation, lancement et téléchargement du dataset.
+- `installer.bat`, `lancer.bat`, `telecharger_modeles.bat`, `telecharger_dataset.bat` : installation, lancement,
+  téléchargement des modèles de la Release v2 et du dataset préparé (scripts Python dans `outils/`).
+- `src/theme.py`, `src/theme.css`, `static/` : thème clair « Liquid Glass », logo et vidéo d'introduction.
 
 `data/`, `.venv/`, les poids téléchargés et les modèles entraînés (`artifacts/`, `*.pt`) sont exclus de Git,
-**sauf les trois modèles fournis** (MobileNetV2, YOLO11n-cls, PatchCore, avec leurs métadonnées et leur
-évaluation). VGG16 (59 Mo) et ResNet50 (97 Mo) ne sont pas fournis : ils se réentraînent depuis l'application.
+**sauf les modèles légers fournis** (MobileNetV2, 5 YOLO11n-cls, 2 PatchCore, avec leurs métadonnées et leur
+évaluation). VGG16 (59 Mo) et les 4 ResNet50 (97 Mo) sont dans la Release v2 (au-delà de la limite de 50 Mo
+conseillée par GitHub) et sont téléchargés par `telecharger_modeles.bat`.

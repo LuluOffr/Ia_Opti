@@ -5,8 +5,10 @@ import streamlit as st
 from src.repositories.workspace import load_source, save_source
 from src.services import jobs
 from src.services.datasets import extract_dataset_zip, find_dataset_root, inspect_dataset
+from src.theme import page_header
 
-st.title("1 · Données")
+page_header("Atelier IA · Étape 1", "Données",
+            "Importez une archive ZIP ou indiquez un dossier : un sous-dossier par classe.")
 st.write("Importez un ZIP ou indiquez un dossier local contenant les photos de pièces, avec un sous-dossier "
          "par classe (par ex. `def_front` et `ok_front`). Si le dataset contient déjà `train/` et `test/` "
          "(cas Kaggle), ce découpage est conservé. Le dossier `casting_512x512` est ignoré.")

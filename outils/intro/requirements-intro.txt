@@ -1,0 +1,3 @@
+# Outil hors ligne : rendu de l'intro animée (pas nécessaire pour lancer l'app).
+PySide6
+imageio-ffmpeg

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-echo === Installation du projet (a faire une seule fois, 10 a 20 min, environ 3 Go) ===
+echo === Installation du projet (a faire une seule fois, 10 a 20 min, environ 3,5 Go) ===
 set "PY="
 py -3.12 -c "" >nul 2>nul && set "PY=py -3.12"
 if not defined PY set "PY=python"
@@ -26,6 +26,13 @@ if errorlevel 1 goto erreur
 echo Installation des autres bibliotheques ...
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto erreur
+echo.
+echo Telechargement des modeles VGG16 et ResNet50 (Release GitHub v2, environ 450 Mo) ...
+call telecharger_modeles.bat nopause
+if errorlevel 1 (
+  echo ATTENTION : des modeles n'ont pas pu etre telecharges. L'application fonctionne
+  echo avec les modeles legers ; relancez telecharger_modeles.bat plus tard pour completer.
+)
 echo.
 echo Installation terminee. Double-cliquez sur lancer.bat pour ouvrir l'application.
 echo Remarques :

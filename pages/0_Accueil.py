@@ -1,26 +1,53 @@
 import streamlit as st
 
-st.title("Contrôle qualité de pièces de fonderie par IA")
-st.markdown("En sortie de production, l’application analyse la photo d’une pièce (ou d’un lot) et décide : "
-            "**ACCEPTÉ**, **REJET** ou **CONTRÔLE HUMAIN**. Elle montre où se trouve le défaut et compare "
-            "plusieurs modèles d’IA.")
+from src.theme import cards, section
 
-st.markdown("""
-### Principe du tri
-1. Le modèle donne pour chaque pièce une probabilité de défaut **P(défaut)**, entre 0 et 1.
-2. Si P(défaut) dépasse le **seuil de tri**, la pièce est rejetée ; sinon elle est acceptée.
-3. Le seuil est réglé pour détecter **au moins 99,5 % des pièces défectueuses** (sur la validation).
-4. Autour du seuil, une **zone de doute** (cote de défaut entre la moitié et le double de celle du seuil)
-   envoie les cas incertains en **contrôle humain**.
-5. Une pièce défectueuse acceptée part chez le client (retour, panne, image de marque) ; une bonne pièce
-   rejetée ne coûte qu’un recontrôle ou une pièce. On préfère donc rejeter quelques bonnes pièces plutôt que
-   laisser passer un défaut.
+st.html("""
+<div class="qc-hero">
+  <div class="qc-eyebrow">Inspection visuelle · Fonderie</div>
+  <h1 class="qc-title">Chaque pièce, inspectée<br><span class="qc-gradient">en un clin d’œil.</span></h1>
+  <div class="qc-sub">Déposez la photo d’une pièce ou d’un lot complet. L’IA décide <b>ACCEPTÉ</b>,
+  <b>REJET</b> ou <b>CONTRÔLE HUMAIN</b>, montre où se trouve le défaut et compare plusieurs modèles
+  (VGG16, ResNet50, MobileNetV2, YOLO11n-cls, PatchCore).</div>
+</div>
 """)
 
-st.info("Suivez les étapes du menu latéral : données → préparation → entraînement → évaluation → "
-        "prédiction → tri d’un lot → annotation assistée.")
-st.markdown("""
-### Format attendu
+try:  # Liens actifs seulement quand la page est ouverte via app.py (menu st.navigation).
+    c1, c2, _ = st.columns([1, 1, 2])
+    c1.page_link("pages/5_Prediction.py", label="Contrôler une pièce", icon=":material/center_focus_strong:")
+    c2.page_link("pages/6_Tri_lot.py", label="Trier un lot", icon=":material/view_module:")
+except Exception:
+    pass
+
+cards([
+    ("🎯", "Décision en trois issues",
+     "Une probabilité de défaut <b>P</b>, un seuil réglé pour détecter au moins <b>99,5 %</b> des pièces "
+     "défectueuses, et une zone de doute envoyée à un opérateur."),
+    ("🔍", "Défaut localisé",
+     "Grad-CAM ou carte d’anomalie PatchCore, avec des cadres autour des zones suspectes."),
+    ("⚡", "Lot entier en secondes",
+     "Quelques millisecondes par pièce, export CSV des décisions, statistiques de rebut."),
+])
+
+section("Principe du tri", "pourquoi on préfère rejeter une bonne pièce")
+cards([
+    ("📈", "Probabilité", "Le modèle donne pour chaque pièce P(défaut), entre 0 et 1."),
+    ("🎚️", "Seuil", "Au-dessus du seuil de tri, la pièce est rejetée ; en dessous, acceptée."),
+    ("🤝", "Zone de doute", "Autour du seuil, les cas incertains partent en contrôle humain."),
+    ("🛡️", "Coût asymétrique",
+     "Un défaut accepté part chez le client ; une bonne pièce rejetée ne coûte qu’un recontrôle."),
+], numbered=True)
+
+section("Atelier IA", "pour entraîner vos propres modèles")
+cards([
+    ("🗂️", "Données", "Archive ZIP ou dossier, un sous-dossier par classe."),
+    ("✂️", "Préparation", "Découpage train / validation / test."),
+    ("🧠", "Entraînement", "Keras, YOLO ou PatchCore, sur CPU ou GPU."),
+    ("📊", "Évaluation", "Matrices de confusion et comparaison des modèles."),
+], numbered=True)
+
+with st.expander("Format de données attendu"):
+    st.markdown("""
 Dataset Kaggle *Casting product image data for quality inspection* (vues de dessus de roues de pompe en
 fonte), ou toute archive ZIP / dossier contenant un dossier par classe, éventuellement déjà découpé :
 ```text

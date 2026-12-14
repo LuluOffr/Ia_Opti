@@ -41,3 +41,8 @@ rapport/*
 !artifacts/mobilenetv2_20261124_105704.*
 !artifacts/yolo11n-cls_20261124_105740.*
 !artifacts/patchcore_20261214_135246.*
+!artifacts/patchcore_20261214_141543.*
+!artifacts/yolo11n-cls_20261124_102612.*
+!artifacts/yolo11n-cls_20261214_131543.*
+!artifacts/yolo11n-cls_20261214_132745.*
+!artifacts/yolo11n-cls_20261214_134015.*

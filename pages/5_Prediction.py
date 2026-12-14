@@ -3,10 +3,12 @@ import io
 
 import streamlit as st
 
-from src.services.decision import decide, true_label_from_filename
+from src.services.decision import decide, doubt_bounds, true_label_from_filename
+from src.theme import page_header, section
 from src.ui import decision_banner, get_bundle, model_and_settings, show_detection, show_localization
 
-st.title("5 · Contrôle d’une pièce")
+page_header("Contrôle", "Contrôle d’une pièce",
+            "Déposez une photo de la pièce, vue de dessus. Le verdict tombe en quelques instants.")
 path, bundle, threshold, margin = model_and_settings()
 meta = bundle.metadata
 st.caption(f"Modèle : {meta['architecture']} · classe défaut : {meta['defect_class']}")
@@ -45,7 +47,7 @@ except Exception as exc:
     st.stop()
 
 decision = decide(p, threshold, margin)
-decision_banner(decision, p)
+decision_banner(decision, p, *doubt_bounds(threshold, margin))
 
 true_label = true_label_from_filename(uploaded.name, meta["classes"], meta["defect_class"])
 if true_label is None:
@@ -61,7 +63,7 @@ else:
     else:
         st.error(f"Vraie classe : {true_label} — bonne pièce rejetée.")
 
-st.markdown("#### Où le modèle voit-il un défaut ?")
+section("Où le modèle voit-il un défaut ?", "carte de chaleur et zones encadrées")
 try:
     show_localization(path, bundle, as_upload(data, uploaded.name), digest, "prediction")
 except Exception as exc:

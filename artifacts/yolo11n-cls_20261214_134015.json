@@ -1,0 +1,87 @@
+{
+  "name": "yolo11n-cls_20261214_134015",
+  "format": "yolo",
+  "architecture": "YOLO11n-cls",
+  "classes": [
+    "def_front",
+    "ok_front"
+  ],
+  "defect_class": "def_front",
+  "defect_index": 0,
+  "crop": null,
+  "image_size": [
+    224,
+    224
+  ],
+  "interpolation": "ultralytics",
+  "preprocessing": "PIL RGB -> prétraitement Ultralytics (redimensionnement + recadrage centré 224)",
+  "dataset_id": "fd4280fb2bfd4f6281ce4e5d8eeaf5d7",
+  "test_fingerprint": "84af3e8397e72197",
+  "val_fingerprint": "784d58567ddf66b6",
+  "seed": 3,
+  "train_seed": 3,
+  "split_seed": 42,
+  "sample_seed": 3,
+  "trained_at": "2026-12-14T13:40:15",
+  "train_images": 800,
+  "train_per_class": {
+    "def_front": 400,
+    "ok_front": 400
+  },
+  "val_images": 995,
+  "max_per_class": 400,
+  "epochs_requested": 10,
+  "epochs_run": 10,
+  "fine_tune": false,
+  "fine_tune_epochs": 0,
+  "class_weight": null,
+  "threshold": 0.001,
+  "doubt_factor": 2.0,
+  "target_recall": 0.995,
+  "val_recall_at_threshold": 0.9929078014184397,
+  "training_seconds": 88.7,
+  "training_device": "GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU)",
+  "total_seconds": 92.3,
+  "versions": {
+    "ultralytics": "8.4.218",
+    "torch": "2.15.0+cu132"
+  },
+  "history": {
+    "loss": [
+      0.5544,
+      0.24977,
+      0.25231,
+      0.21074,
+      0.15724,
+      0.1608,
+      0.15904,
+      0.09478,
+      0.09613,
+      0.09128
+    ],
+    "val_accuracy": [
+      0.76884,
+      0.87035,
+      0.98191,
+      0.95477,
+      0.88744,
+      0.9608,
+      0.99296,
+      0.99598,
+      0.99598,
+      0.99598
+    ],
+    "val_loss": [
+      0.46718,
+      0.38567,
+      0.0615,
+      0.11612,
+      0.26484,
+      0.1223,
+      0.04994,
+      0.04724,
+      0.04811,
+      0.04029
+    ]
+  }
+}

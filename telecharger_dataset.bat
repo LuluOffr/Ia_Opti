@@ -6,7 +6,13 @@ if not exist ".venv\Scripts\python.exe" (
   pause
   exit /b 1
 )
-echo Telechargement du dataset Kaggle (environ 100 Mo, sans compte Kaggle) ...
+echo === Dataset Kaggle + preparation de reference (seed 42) : seulement pour entrainer ou evaluer ===
 set "KAGGLEHUB_CACHE=%~dp0data\kaggle"
-".venv\Scripts\python.exe" -c "import kagglehub; print('Dossier a indiquer dans la page Donnees :'); print(kagglehub.dataset_download('ravirajsinh45/real-life-industrial-dataset-of-casting-product'))"
+".venv\Scripts\python.exe" outils\preparer_dataset.py
+set "CODE=%errorlevel%"
+echo.
+if "%CODE%"=="0" echo Termine : les pages Evaluation, Entrainement et Annotation sont pretes.
+if "%CODE%"=="2" echo Termine AVEC AVERTISSEMENT : voir le message ci-dessus.
+if not "%CODE%"=="0" if not "%CODE%"=="2" echo ECHEC : verifiez la connexion internet puis relancez telecharger_dataset.bat.
 pause
+exit /b %CODE%

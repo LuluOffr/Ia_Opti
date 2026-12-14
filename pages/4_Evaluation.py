@@ -8,8 +8,10 @@ from src.repositories.workspace import load_prepared, same_split
 from src.config import TARGET_RECALL
 from src.schemas import DECISIONS
 from src.services.decision import doubt_factor
+from src.theme import page_header
 
-st.title("4 · Évaluation et comparaison")
+page_header("Atelier IA · Étape 4", "Évaluation et comparaison",
+            "Mesurez chaque modèle sur le jeu de test et comparez-les côte à côte.")
 models = list_models()
 manifest = load_prepared()
 if manifest is None:
@@ -30,11 +32,17 @@ def run_evaluation(path) -> None:
 
 
 def confusion_figure(matrix, title: str) -> Figure:
-    figure = Figure(figsize=(4, 3.4))
-    axis = figure.add_subplot()
+    # Fond blanc net et textes sombres, assortis au thème clair de l'application.
+    text = "#1D1D1F"
+    figure = Figure(figsize=(4, 3.4), facecolor="white")
+    axis = figure.add_subplot(facecolor="white")
     sns.heatmap(matrix, annot=True, fmt="d", cmap="Blues", cbar=False, xticklabels=["OK", "DÉFAUT"],
-                yticklabels=["OK", "DÉFAUT"], ax=axis)
-    axis.set(xlabel="Prédiction", ylabel="Réalité", title=title)
+                yticklabels=["OK", "DÉFAUT"], ax=axis, linewidths=3, linecolor="white",
+                annot_kws={"fontsize": 13, "fontweight": "bold"})
+    axis.set_xlabel("Prédiction", color=text)
+    axis.set_ylabel("Réalité", color=text)
+    axis.set_title(title, color=text)
+    axis.tick_params(colors=text, length=0)
     figure.tight_layout()
     return figure
 

@@ -8,8 +8,10 @@ from src.schemas import ACCEPTED, DECISIONS, HUMAN_CHECK, REJECTED
 from src.services.decision import decide_many, true_label_from_filename
 from src.services.imaging import display_name
 from src.ui import model_and_settings
+from src.theme import page_header
 
-st.title("6 · Tri d’un lot")
+page_header("Contrôle", "Tri d’un lot",
+            "Envoyez plusieurs images ou un dossier : chaque pièce est triée, le lot est résumé.")
 st.write("Simulation de la ligne de contrôle : toutes les pièces du lot sont analysées et triées.")
 path, bundle, threshold, margin = model_and_settings()
 meta = bundle.metadata
