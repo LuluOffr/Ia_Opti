@@ -132,6 +132,9 @@ from src.services.evaluation import comparison_row  # noqa: E402  (scikit-learn 
 st.caption("Tous les modèles évalués sur le **même jeu de test** (même empreinte) sont comparés, même s’ils "
            "viennent de préparations différentes (autre nombre d’images d’entraînement, autre seed).")
 rows = [row for row in (comparison_row(p) for p in models) if row]
+# Ordre stable partout (indépendant des dates de fichiers, qui changent dans un clone) : architecture, seed, nom.
+rows.sort(key=lambda r: (str(r["Architecture"]).lower(),
+                         r["Seed"] if isinstance(r["Seed"], (int, float)) else float("inf"), r["Modèle"]))
 if not rows:
     st.caption("Aucun modèle évalué sur le test actuel.")
     st.stop()
