@@ -1,0 +1,1 @@
+"""Accès aux artefacts persistés."""
