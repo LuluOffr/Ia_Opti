@@ -1,4 +1,4 @@
-# Entraînement complet de nuit (4 architectures sur tout le train Kaggle, l'une après l'autre).
+﻿# Entraînement complet de nuit (4 architectures sur tout le train Kaggle, l'une après l'autre).
 # Lancement (PowerShell, depuis n'importe où) :
 #   powershell -ExecutionPolicy Bypass -File C:\Users\embor\Projets\Ia-Optimisation\tests\run_overnight.ps1
 # Options transmises au script Python, par exemple :  ... run_overnight.ps1 --archs YOLO11n-cls MobileNetV2

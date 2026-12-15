@@ -14,9 +14,10 @@ to PATH ») et une connexion internet.
 1. **Cloner** le dépôt : `git clone https://github.com/LuluOffr/Ia_Opti.git` (ou bouton vert
    **Code → Download ZIP**, puis extraire le dossier).
 2. Double-cliquer sur **`installer.bat`** (une seule fois, 10 à 20 min, environ 3,5 Go) : il crée `.venv`,
-   installe les bibliothèques puis **télécharge les modèles lourds** de la
-   [Release v2](https://github.com/LuluOffr/Ia_Opti/releases/tag/v2) dans `artifacts/`
-   (`telecharger_modeles.bat`, environ 450 Mo ; à relancer seul en cas de coupure : les fichiers déjà
+   installe les bibliothèques puis **télécharge les modèles lourds** des Releases
+   [v2](https://github.com/LuluOffr/Ia_Opti/releases/tag/v2) et
+   [v3](https://github.com/LuluOffr/Ia_Opti/releases/tag/v3) dans `artifacts/`
+   (`telecharger_modeles.bat`, environ 600 Mo ; à relancer seul en cas de coupure : les fichiers déjà
    complets ne sont pas retéléchargés).
 3. **Seulement pour entraîner ou évaluer** : double-cliquer sur **`telecharger_dataset.bat`**. Il télécharge
    le dataset Kaggle (≈ 120 Mo), le prépare comme pour les résultats publiés (400 images par classe,
@@ -25,15 +26,20 @@ to PATH ») et une connexion internet.
 4. Double-cliquer sur **`lancer.bat`** : l'application s'ouvre dans le navigateur, après une courte vidéo
    d'introduction (touche Échap ou clic pour la passer ; bouton « Revoir l'intro » en bas du menu).
 
-**Modèles** : les 13 modèles du tableau de comparaison sont disponibles après `installer.bat`.
+**Modèles** : les 17 modèles du tableau de comparaison sont disponibles après `installer.bat`. Les modèles
+« dataset complet » (5 638 images d'entraînement, seed 42) s'ajoutent à ceux entraînés sur 400 images par classe.
 
 | Modèle | Fichiers | Taille | Où |
 |---|---|---|---|
 | MobileNetV2 | `mobilenetv2_20261124_105704` | 10,9 Mo | dépôt (`artifacts/`) |
+| MobileNetV2, dataset complet | `mobilenetv2_20261215_001041` | 10,9 Mo | dépôt |
 | YOLO11n-cls | `yolo11n-cls_20261124_105740` + 4 seeds (`_102612`, `_131543`, `_132745`, `_134015`) | 3,2 Mo chacun | dépôt |
+| YOLO11n-cls, dataset complet | `yolo11n-cls_20261214_235045` | 3,2 Mo | dépôt |
 | PatchCore | `patchcore_20261214_135246` (GPU) et `_141543` (CPU) | 12,6 Mo chacun | dépôt |
-| VGG16 | `vgg16_20261124_102521` | 59,5 Mo | Release v2 |
-| ResNet50 | `resnet50_20261124_105318` + 3 seeds (`_131456`, `_132700`, `_133935`) | 97,1 Mo chacun | Release v2 |
+| VGG16 | `vgg16_20261124_102521` | 59,5 Mo | [Release v2](https://github.com/LuluOffr/Ia_Opti/releases/tag/v2) |
+| VGG16, dataset complet | `vgg16_20261215_015930` | 59,5 Mo | [Release v3](https://github.com/LuluOffr/Ia_Opti/releases/tag/v3) |
+| ResNet50 | `resnet50_20261124_105318` + 3 seeds (`_131456`, `_132700`, `_133935`) | 97,1 Mo chacun | [Release v2](https://github.com/LuluOffr/Ia_Opti/releases/tag/v2) |
+| ResNet50, dataset complet | `resnet50_20261215_003927` | 97,1 Mo | [Release v3](https://github.com/LuluOffr/Ia_Opti/releases/tag/v3) |
 
 Chaque modèle a son fichier de poids (`.keras` ou `.pt`), ses métadonnées (`.json`), son évaluation sur le
 test (`.eval.json`) et, pour la plupart, ses scores de validation (`.val.json`, utilisés par le vote).
@@ -233,9 +239,32 @@ Compléments du 14/12/2026 (détails et tableaux : [rapport/comparaison_modeles.
   à l'autre.
 - La règle de vote (2 modèles sur 4) a été choisie sur la validation.
 
-Ordres de grandeur sur cette machine pour un entraînement **complet** (5 638 images d'entraînement,
-10 époques, sans fine-tuning) : YOLO11n-cls ≈ 10–15 min sur CPU et ≈ 5–8 min sur GPU, MobileNetV2
-≈ 10–15 min, ResNet50 ≈ 35–45 min, VGG16 ≈ 55–60 min. Le fine-tuning multiplie environ par 1,5 à 2 la durée de chaque époque.
+### Effet de la quantité de données (15/12/2026)
+
+Les 4 architectures ont été réentraînées sur **tout le train Kaggle** (5 638 images au lieu de 800, seed 42,
+10 époques, sans fine-tuning ; validation et test identiques). Avec plus d'images, les bonnes pièces
+rejetées et la part de contrôle humain baissent nettement pour les 4 architectures, mais les défauts
+acceptés ne changent pas de façon mesurable ; un seul entraînement par architecture ne suffit pas pour
+chiffrer le gain avec certitude.
+
+| Seed 42, 800 → 5 638 images | YOLO11n-cls (GPU) | MobileNetV2 | ResNet50 | VGG16 |
+|---|---|---|---|---|
+| **Défauts acceptés** (seuil réglé) | 1 → 1 | 2 → 3 | 2 → 2 | 2 → 3 |
+| Bonnes pièces rejetées | 35 → 0 | 46 → 2 | 21 → 4 | 40 → 17 |
+| Part en contrôle humain | 5,3 % → 0,1 % | 6,7 % → 1,0 % | 3,6 % → 1,1 % | 5,6 % → 1,5 % |
+| AUC | 0,9989 → 1,0000 | 0,9979 → 0,9998 | 0,9986 → 0,9996 | 0,9973 → 0,9983 |
+| Durée d'entraînement | 1,5 → 6,1 min | 2,9 → 13,0 min | 7,0 → 27,6 min | 14,9 → 64,6 min |
+
+- Un écart de 0 ou 1 défaut accepté sur 453 reste dans la variation observée entre seeds : il **n'est
+  pas significatif**.
+- La baisse des bonnes pièces rejetées va dans le même sens pour les 4 architectures et sort de la plage
+  observée entre seeds à 800 images (ResNet50 : 21 à 39, YOLO : 9 à 80). Elle reste à confirmer avec
+  plusieurs seeds sur le dataset complet.
+- L'entraînement est environ 4 fois plus long. Le fine-tuning multiplie environ par 1,5 à 2 la durée de
+  chaque époque.
+
+Détails : [rapport/recap_entrainement_complet.md](rapport/recap_entrainement_complet.md) et le tableau 2 bis de
+[rapport/comparaison_modeles.md](rapport/comparaison_modeles.md).
 
 ## Organisation du code
 
@@ -257,10 +286,10 @@ Ordres de grandeur sur cette machine pour un entraînement **complet** (5 638 im
 - `rapport/` : matériel pour le rapport (tableaux, figures, captures, guide d'annotation) ; `exemples/` :
   images de test ; `docs/` : notice d'utilisation.
 - `installer.bat`, `lancer.bat`, `telecharger_modeles.bat`, `telecharger_dataset.bat` : installation, lancement,
-  téléchargement des modèles de la Release v2 et du dataset préparé (scripts Python dans `outils/`).
+  téléchargement des modèles des Releases v2 et v3 et du dataset préparé (scripts Python dans `outils/`).
 - `src/theme.py`, `src/theme.css`, `static/` : thème clair « Liquid Glass », logo et vidéo d'introduction.
 
 `data/`, `.venv/`, les poids téléchargés et les modèles entraînés (`artifacts/`, `*.pt`) sont exclus de Git,
-**sauf les modèles légers fournis** (MobileNetV2, 5 YOLO11n-cls, 2 PatchCore, avec leurs métadonnées et leur
-évaluation). VGG16 (59 Mo) et les 4 ResNet50 (97 Mo) sont dans la Release v2 (au-delà de la limite de 50 Mo
-conseillée par GitHub) et sont téléchargés par `telecharger_modeles.bat`.
+**sauf les modèles légers fournis** (2 MobileNetV2, 6 YOLO11n-cls, 2 PatchCore, avec leurs métadonnées et leur
+évaluation). Les modèles VGG16 (59 Mo) et ResNet50 (97 Mo) dépassent la limite de 50 Mo conseillée par GitHub :
+ceux à 400 images par classe sont dans la Release v2, ceux entraînés sur le dataset complet dans la Release v3, et sont téléchargés par `telecharger_modeles.bat`.

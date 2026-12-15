@@ -152,7 +152,7 @@ if len(voters) >= 3:
     vote = vote_row(voters, vote_k)
     vote["Modèle"] = f"Vote {vote_k}/{len(voters)}"
     table = pd.concat([table, pd.DataFrame([vote]).drop(columns=["Pièces de test"])], ignore_index=True)
-st.dataframe(table, hide_index=True)
+st.dataframe(table, hide_index=True, height="content")  # toutes les lignes visibles
 if len(voters) >= 3:
     st.caption(f"« Vote {vote_k}/{len(voters)} » ({rule_origin}) : pièce rejetée si au moins {vote_k} des modèles "
                f"{', '.join(p.name for p in voters)} la rejettent (chacun avec son seuil). Calculé à partir des "
@@ -166,7 +166,7 @@ from src.services.comparison import summary_by_architecture  # noqa: E402
 summary = summary_by_architecture(table)
 if not summary.empty and (summary["Entraînements"] > 1).any():
     st.markdown("#### Moyenne ± écart-type par architecture (mêmes réglages, seeds différentes)")
-    st.dataframe(summary, hide_index=True)
+    st.dataframe(summary, hide_index=True, height="content")
     st.caption("L’écart-type montre la variation due au seul hasard de l’entraînement (seed). Un écart entre "
                "deux architectures plus petit que cette variation n’est pas significatif : avec 453 défauts en "
                "test, 1 ou 2 pièces d’écart ne suffisent pas à classer deux modèles.")

@@ -1,14 +1,18 @@
 ﻿Modèle;Architecture;Images entraînement;Images/classe (max);Seed;Seed tirage;Fine-tuning;Époques;Durée entraînement (min);Appareil entraînement;Seuil;Accuracy (seuil 0,5);Accuracy (seuil réglé);AUC;Défauts acceptés;Bonnes pièces rejetées;Défauts acceptés (tri 3 issues);% contrôle humain;Débit (pièces/s);Appareil prédiction;Taille (Mo)
 mobilenetv2_20261124_105704.keras;MobileNetV2;800;400;42;42;non;10;2,9;CPU;0,174;0,9818;0,9329;0,9979;2;46;1;6,7;61,8;CPU;10,9
+mobilenetv2_20261215_001041.keras;MobileNetV2;5638;toutes;42;—;non;10;13,0;CPU;0,32;0,9958;0,993;0,9998;3;2;1;1,0;62,8;CPU;10,9
 patchcore_20261214_141543.pt;PatchCore;400;400;42;42;non;0;20,2;CPU;0,056;0,9455;0,9007;0,9863;1;70;0;9,1;7,8;CPU;12,6
 patchcore_20261214_135246.pt;PatchCore;400;400;42;42;non;0;2,2;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);0,056;0,9455;0,9007;0,9863;1;70;0;9,1;33,6;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);12,6
 resnet50_20261214_131456.keras;ResNet50;800;400;1;1;non;10;7,6;CPU;0,12;0,986;0,9441;0,9989;1;39;1;5,2;20,9;CPU;97,1
 resnet50_20261214_132700.keras;ResNet50;800;400;2;2;non;10;7,5;CPU;0,215;0,9832;0,9497;0,9982;2;34;2;4,8;20,7;CPU;97,1
 resnet50_20261214_133935.keras;ResNet50;800;400;3;3;non;10;8,4;CPU;0,126;0,9874;0,9455;0,998;2;37;2;5,3;22,2;CPU;97,1
 resnet50_20261124_105318.keras;ResNet50;800;400;42;42;non;10;7,0;CPU;0,139;0,993;0,9678;0,9986;2;21;2;3,6;23,0;CPU;97,1
+resnet50_20261215_003927.keras;ResNet50;5638;toutes;42;—;non;10;27,6;CPU;0,359;0,9916;0,9916;0,9996;2;4;1;1,1;24,8;CPU;97,1
 vgg16_20261124_102521.keras;VGG16;800;400;42;42;non;10;14,9;CPU;0,108;0,9776;0,9413;0,9973;2;40;1;5,6;16,6;CPU;59,5
+vgg16_20261215_015930.keras;VGG16;5638;toutes;42;—;non;10;64,6;CPU;0,096;0,9874;0,972;0,9983;3;17;3;1,5;12,6;CPU;59,5
 yolo11n-cls_20261214_131543.pt;YOLO11n-cls;800;400;1;1;non;10;2,0;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);0,04;0,9958;0,9874;0,9999;0;9;0;2,5;234,3;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);3,2
 yolo11n-cls_20261214_132745.pt;YOLO11n-cls;800;400;2;2;non;10;1,7;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);0,003;0,9958;0,8895;0,9998;0;79;0;8,8;291,9;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);3,2
 yolo11n-cls_20261214_134015.pt;YOLO11n-cls;800;400;3;3;non;10;1,5;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);0,001;0,9916;0,8881;0,9994;0;80;0;8,0;285,6;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);3,2
 yolo11n-cls_20261124_105740.pt;YOLO11n-cls;800;400;42;42;non;10;1,5;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);0,004;0,9958;0,9497;0,9989;1;35;1;5,3;388,1;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);3,2
 yolo11n-cls_20261124_102612.pt;YOLO11n-cls;800;400;42;42;non;10;3,0;CPU;0,002;0,993;0,9371;0,9988;1;44;1;5,9;202,4;CPU;3,2
+yolo11n-cls_20261214_235045.pt;YOLO11n-cls;5638;toutes;42;—;non;9;6,1;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);0,555;0,9986;0,9986;1,0;1;0;0;0,1;95,1;GPU (NVIDIA GeForce RTX 3050 Ti Laptop GPU);3,2

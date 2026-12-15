@@ -53,6 +53,43 @@ def markdown_table(frame: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def data_quantity(table: pd.DataFrame) -> list[str]:
+    """Section « effet de la quantité de données » : seed 42, 400 images par classe contre dataset complet."""
+    metrics = ["Défauts acceptés", "Bonnes pièces rejetées", "% contrôle humain", "AUC", "Durée entraînement (min)"]
+    rows = []
+    for arch in ("YOLO11n-cls", "MobileNetV2", "ResNet50", "VGG16"):
+        runs = table[(table["Architecture"] == arch) & (table["Seed"] == 42)]
+        if arch == "YOLO11n-cls":  # même appareil des deux côtés
+            runs = runs[runs["Appareil entraînement"].str.startswith("GPU")]
+        small, full = runs[runs["Images/classe (max)"] == 400], runs[runs["Images/classe (max)"] == "toutes"]
+        if small.empty or full.empty:
+            continue
+        seeds = table[(table["Architecture"] == arch) & (table["Images/classe (max)"] == 400)]
+        if arch == "YOLO11n-cls":
+            seeds = seeds[seeds["Appareil entraînement"].str.startswith("GPU")]
+        row = {"Architecture": arch}
+        for metric in metrics:
+            before, after = small.iloc[0][metric], full.iloc[0][metric]
+            spread = (f" ({seeds[metric].min():g} à {seeds[metric].max():g})" if len(seeds) > 1
+                      and metric != "Durée entraînement (min)" else "")
+            row[f"{metric} 800 → {full.iloc[0]['Images entraînement']}"] = \
+                f"{before:g}{spread} → {after:g}".replace(".", ",")
+        rows.append(row)
+    if not rows:
+        return []
+    return ["### Effet de la quantité de données", "",
+            "Tableau 2 bis — Même architecture et même seed (42), entraînée sur 400 images par classe (800 images) "
+            "puis sur tout le train Kaggle (5 638 images) ; validation et test identiques. Entre parenthèses, "
+            "l'étendue sur les 4 seeds à 400 images par classe, quand elle existe.", "",
+            markdown_table(pd.DataFrame(rows)), "",
+            "Avec toutes les images, les **bonnes pièces rejetées** et la **part de contrôle humain** baissent "
+            "nettement pour les 4 architectures, et sortent de la plage observée entre seeds (ResNet50, YOLO). "
+            "Les **défauts acceptés**, eux, ne changent pas de façon mesurable (0 ou 1 pièce d'écart sur 453, "
+            "l'ordre de la variation entre seeds). Prudence : un seul entraînement par architecture sur le "
+            "dataset complet ; il faudrait plusieurs seeds pour chiffrer le gain. L'entraînement est environ "
+            "4 fois plus long.", ""]
+
+
 def comparison(models: list[Path]) -> pd.DataFrame:
     rows = [row for row in (comparison_row(p) for p in models) if row]
     table = pd.DataFrame(rows).sort_values(["Architecture", "Images entraînement", "Seed"])
@@ -74,7 +111,7 @@ def comparison(models: list[Path]) -> pd.DataFrame:
         text += ["Tableau 2 — Moyenne ± écart-type par architecture (mêmes réglages, seeds différentes : tirage "
                  "des images d'entraînement, initialisation, augmentation, ordre des lots).", "",
                  markdown_table(summary), ""]
-        yolo = table[(table["Architecture"] == "YOLO11n-cls")
+        yolo = table[(table["Architecture"] == "YOLO11n-cls") & (table["Images/classe (max)"] == 400)
                      & table["Appareil entraînement"].str.startswith("GPU")].sort_values("Seed")
         if len(yolo) > 1:
             detail = ", ".join(f"seed {s} : {g} bonnes rejetées (seuil {t:.3f})" for s, g, t in
@@ -92,6 +129,8 @@ def comparison(models: list[Path]) -> pd.DataFrame:
                      "élevés (0,1 à 0,2) et varient beaucoup moins (ResNet50 : 21 à 39).", "",
                      "Conséquence : un seul entraînement de YOLO ne suffit pas pour annoncer un taux de rebut. Il "
                      "faut entraîner plusieurs seeds, ou régler le seuil sur une validation plus grande.", ""]
+
+    text += data_quantity(table)
 
     # Vote entre modèles et résultats sans la pièce probablement mal étiquetée.
     voters = vote_models(models)

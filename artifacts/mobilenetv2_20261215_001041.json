@@ -1,0 +1,104 @@
+{
+  "name": "mobilenetv2_20261215_001041",
+  "format": "keras",
+  "architecture": "MobileNetV2",
+  "classes": [
+    "def_front",
+    "ok_front"
+  ],
+  "defect_class": "def_front",
+  "defect_index": 0,
+  "crop": null,
+  "image_size": [
+    224,
+    224
+  ],
+  "interpolation": "bilinear",
+  "preprocessing": "PIL RGB -> redimensionnement PIL bilinéaire 224x224 -> float32 -> preprocess_input de l'architecture",
+  "dataset_id": "2c285452c1ed42689c13d1f1e37e4ffe",
+  "test_fingerprint": "84af3e8397e72197",
+  "val_fingerprint": "784d58567ddf66b6",
+  "seed": 42,
+  "train_seed": 42,
+  "split_seed": 42,
+  "sample_seed": null,
+  "trained_at": "2026-12-15T00:10:41",
+  "train_images": 5638,
+  "train_per_class": {
+    "def_front": 3194,
+    "ok_front": 2444
+  },
+  "val_images": 995,
+  "max_per_class": null,
+  "epochs_requested": 10,
+  "epochs_run": 10,
+  "fine_tune": false,
+  "fine_tune_epochs": 0,
+  "class_weight": {
+    "def_front": 0.882592360676268,
+    "ok_front": 1.1534369885433715
+  },
+  "threshold": 0.3201967775821686,
+  "doubt_factor": 2.0,
+  "target_recall": 0.995,
+  "val_recall_at_threshold": 0.9964539007092199,
+  "training_seconds": 778.5,
+  "training_device": "CPU",
+  "total_seconds": 811.2,
+  "backbone_layer": "mobilenetv2_1.00_224",
+  "gradcam_layer": "out_relu",
+  "versions": {
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1"
+  },
+  "history": {
+    "accuracy": [
+      0.897481381893158,
+      0.9616885185241699,
+      0.9780063629150391,
+      0.9760553240776062,
+      0.9799574613571167,
+      0.9842142462730408,
+      0.9856331944465637,
+      0.9854558110237122,
+      0.9838595390319824,
+      0.9835047721862793
+    ],
+    "loss": [
+      0.23897989094257355,
+      0.10161804407835007,
+      0.06216280907392502,
+      0.06440907716751099,
+      0.05634382739663124,
+      0.04876411706209183,
+      0.04539882019162178,
+      0.04243634268641472,
+      0.046108417212963104,
+      0.047590598464012146
+    ],
+    "val_accuracy": [
+      0.9587939977645874,
+      0.9698492288589478,
+      0.9869346618652344,
+      0.9929648041725159,
+      0.9758793711662292,
+      0.9929648041725159,
+      0.991959810256958,
+      0.991959810256958,
+      0.9618090391159058,
+      0.9969848990440369
+    ],
+    "val_loss": [
+      0.10452242940664291,
+      0.0740571841597557,
+      0.04463616758584976,
+      0.03224334865808487,
+      0.05759299546480179,
+      0.028255822136998177,
+      0.0293669905513525,
+      0.02488352172076702,
+      0.10305876284837723,
+      0.01813981682062149
+    ]
+  }
+}

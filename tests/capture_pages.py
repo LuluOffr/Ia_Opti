@@ -130,7 +130,7 @@ def main() -> int:
             capture_intro(browser, base)
             for name, path, height in (("0_accueil", "", 1100), ("1_donnees", "Donnees", 1000),
                                        ("2_preparation", "Preparation", 1000), ("3_entrainement", "Entrainement", 1700),
-                                       ("4_evaluation", "Evaluation", 2600), ("7_annotation", "Annotation", 1600)):
+                                       ("4_evaluation", "Evaluation", 3600), ("7_annotation", "Annotation", 1600)):
                 page.goto(f"{base}/{path}?intro=0")
                 wait_idle(page, 2)
                 if path == "Evaluation":
