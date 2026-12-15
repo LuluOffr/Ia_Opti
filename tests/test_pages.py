@@ -54,7 +54,8 @@ def sort_folder_test() -> int:
     failures = 0
     for model in {(load_metadata(p) or {}).get("format"): p for p in list_models()}.values():
         app = AppTest.from_file(str(ROOT / "pages/6_Tri_lot.py"), default_timeout=600).run()
-        app.sidebar.selectbox[0].select(model).run()
+        app.checkbox(key="widget_toutes_versions").check().run()  # versions masquées par la vue simple
+        app.selectbox(key="widget_modele_tous").select(str(model)).run()
         app.text_input[0].input(str(folder)).run()
         next(b for b in app.button if b.label == "Trier le dossier").click().run()
         # L'alerte rouge « Pièces défectueuses acceptées » est un résultat attendu, pas un bug.

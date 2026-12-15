@@ -124,6 +124,12 @@ est donc optimiste : les chiffres à présenter sont ceux du **test**.
    la répartition des 3 issues et le débit. Le tableau compare **tous les modèles évalués sur le même test**
    (même empreinte), même issus de préparations différentes, avec leur seed, la moyenne ± écart-type par
    architecture et une ligne « Vote 2/4 ». On peut recalculer le seuil d'un modèle sans le réentraîner.
+**Choix du modèle** (pages Prédiction et Tri d'un lot) : la liste montre un modèle par architecture, le plus
+récent entraîné sur le dataset complet (sinon le plus récent), avec un nom lisible ; ResNet50 dataset complet,
+conseillé, est en tête et présélectionné. La case **« Afficher toutes les versions »** donne tous les modèles
+(seeds, tailles de dataset). Le nom de fichier reste affiché sous la liste et le choix est conservé d'une
+page à l'autre.
+
 5. **Prédiction** : une photo donne une grosse décision en couleur, P(défaut), la carte de localisation
    (Grad-CAM pour Keras, carte d'anomalie pour PatchCore) et les **cadres** des zones suspectes (curseurs de
    seuil et de taille). Si un détecteur a été entraîné (page 7) : cadres + **type de défaut** + confiance.

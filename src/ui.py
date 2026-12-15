@@ -22,20 +22,58 @@ def get_bundle(path: Path) -> ModelBundle:
     return _cached_bundle(str(path), path.stat().st_mtime)
 
 
+# Clés de session SANS widget : elles survivent au changement de page (les clés de widget, elles, sont effacées).
+CHOSEN_MODEL, SHOW_ALL_VERSIONS = "modele_choisi", "modeles_toutes_versions"
+
+
+def choose_model(models: list[Path]) -> Path:
+    """Liste « Modèle » de la barre latérale : un modèle par architecture (noms lisibles, conseillé en premier),
+    ou toutes les versions si la case est cochée. Le choix est mémorisé d'une page à l'autre."""
+    from src.repositories.artifacts import load_metadata
+    from src.services.model_catalog import (RECOMMENDED_ARCHITECTURE, all_models, default_models, entry,
+                                            long_labels, short_label)
+
+    entries = [entry(p, load_metadata(p) or {}) for p in models]
+    show_all = st.sidebar.checkbox("Afficher toutes les versions", value=st.session_state.get(SHOW_ALL_VERSIONS, False),
+                                   key="widget_toutes_versions",
+                                   help="Décoché : un modèle par architecture, le plus récent entraîné sur le dataset "
+                                        "complet (sinon le plus récent). Coché : tous les modèles (seeds, tailles de "
+                                        "dataset, appareils).")
+    st.session_state[SHOW_ALL_VERSIONS] = show_all
+    if show_all:
+        shown = all_models(entries)
+        labels = {str(p): label for p, label in long_labels(shown).items()}
+    else:
+        shown = default_models(entries)
+        labels = {str(e.path): short_label(e) + (" · conseillé" if i == 0 and e.architecture ==
+                                                 RECOMMENDED_ARCHITECTURE else "")
+                  for i, e in enumerate(shown)}
+    options = [str(e.path) for e in shown]
+    remembered = st.session_state.get(CHOSEN_MODEL)
+    if remembered not in options:
+        # Version masquée par la vue simple : on garde au moins son architecture.
+        arch = next((e.architecture for e in entries if str(e.path) == remembered), None)
+        remembered = next((str(e.path) for e in shown if e.architecture == arch), options[0])
+    choice = st.sidebar.selectbox("Modèle", options, index=options.index(remembered), format_func=labels.get,
+                                  key=f"widget_modele_{'tous' if show_all else 'simple'}")
+    st.session_state[CHOSEN_MODEL] = choice
+    return Path(choice)
+
+
 def model_and_settings() -> tuple[Path, ModelBundle, float, float]:
     """Choix du modèle + curseurs seuil et marge (barre latérale), initialisés depuis les métadonnées."""
     models = list_models()
     if not models:
         st.info("Aucun modèle disponible. Entraînez-en un d’abord.")
         st.stop()
-    path = st.sidebar.selectbox("Modèle", models, format_func=lambda p: p.name)
+    path = choose_model(models)
     bundle = get_bundle(path)
     meta = bundle.metadata
     seed = meta.get("train_seed", meta.get("seed"))
     images = meta.get("max_per_class")
-    st.sidebar.caption(f"**{path.name}**  \n{meta['architecture']} · "
+    st.sidebar.caption(f"`{path.name}`  \n{meta['architecture']} · "
                        f"{f'{images} img/classe' if images else 'dataset complet'} · seed {seed} · "
-                       f"{str(meta.get('training_device', 'CPU')).split(' (')[0]}")
+                       f"{str(meta.get('training_device') or 'CPU').split(' (')[0]}")
     st.sidebar.markdown("**Réglage du tri**")
     # Une clé par modèle : changer de modèle repart de SON seuil enregistré.
     threshold = st.sidebar.slider("Seuil de tri", 0.0, 1.0, float(meta["threshold"]), 0.005, format="%.3f",

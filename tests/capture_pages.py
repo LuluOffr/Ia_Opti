@@ -1,6 +1,6 @@
 """Captures d'écran de l'app (une par page, avec des résultats affichés) -> rapport/captures/.
 
-    .\\.venv\\Scripts\\python.exe -m tests.capture_pages [--model resnet50_20261124_105318.keras]
+    .\\.venv\\Scripts\\python.exe -m tests.capture_pages [--model ResNet50] [--extra-models PatchCore]
 
 Nécessite Playwright + Chromium (python -m pip install playwright ; python -m playwright install chromium).
 Le script démarre Streamlit sur un port libre, ouvre chaque page dans Chromium sans fenêtre, effectue les
@@ -15,7 +15,6 @@ import subprocess
 import sys
 import time
 import urllib.request
-from pathlib import Path
 
 from src.config import PREPARED_DIR, ROOT_DIR
 
@@ -59,6 +58,7 @@ def wait_idle(page, extra: float = 1.5, timeout: float = 600) -> None:
 
 
 def select_model(page, model: str | None) -> None:
+    """Tape le début du nom lisible (« ResNet50 », « PatchCore ») dans la liste simple de la barre latérale."""
     if not model:
         return
     box = page.locator('[data-testid="stSidebar"] [data-testid="stSelectbox"]').first
@@ -108,10 +108,12 @@ def capture_intro(browser, base: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="resnet50_20261124_105318.keras",
-                        help="modèle Keras utilisé pour Prédiction / Tri (Grad-CAM visible)")
-    parser.add_argument("--extra-models", nargs="*", default=[],
-                        help="autres modèles pour des captures supplémentaires de la Prédiction (ex. PatchCore)")
+    parser.add_argument("--model", default="ResNet50",
+                        help="architecture choisie dans la liste simple pour Prédiction / Tri (Grad-CAM visible)")
+    parser.add_argument("--extra-models", nargs="*", default=["PatchCore"],
+                        help="autres architectures pour des captures supplémentaires de la Prédiction")
+    parser.add_argument("--eval-model", default="resnet50_20261124_105318.keras",
+                        help="modèle affiché en haut de la page Évaluation (nom de fichier)")
     parser.add_argument("--lot-size", type=int, default=6)
     args = parser.parse_args()
 
@@ -136,13 +138,13 @@ def main() -> int:
                 if path == "Evaluation":
                     box = page.locator('[data-testid="stMain"] [data-testid="stSelectbox"]').first
                     box.click()
-                    page.keyboard.type(args.model)
+                    page.keyboard.type(args.eval_model)
                     page.keyboard.press("Enter")
                     wait_idle(page, 2)
                 shot(page, name, height)
 
             for model in [args.model, *args.extra_models]:
-                tag = Path(model).stem.split("_")[0]
+                tag = model.split(" ")[0].lower()
                 for kind, image in (("defaut", DEFECT_IMAGE), ("bonne", GOOD_IMAGE)):
                     page.set_viewport_size({"width": 1440, "height": 1000})
                     page.goto(f"{base}/Prediction?intro=0")
