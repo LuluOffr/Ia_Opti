@@ -124,6 +124,54 @@ if result and same_split(result, manifest, "test"):
 elif result:
     st.warning("Évaluation faite sur un autre jeu de test que le test actuel : elle n’est pas comparable.")
 
+# ---------- Courbes d'apprentissage ----------
+st.divider()
+st.subheader("Courbes d’apprentissage")
+st.caption("Entraînement et validation à chaque époque, lus dans les métadonnées du modèle (`.json`). Un écart qui "
+           "se creuse entre les deux courbes signale du sur-apprentissage.")
+from src.ui import choose_model  # noqa: E402
+
+curve_path = choose_model(models, container=st.container(), prefix="courbes_")
+curve_meta = load_metadata(curve_path) or {}
+history = curve_meta.get("history") or {}
+st.caption(f"`{curve_path.name}`")
+if curve_meta.get("format") == "patchcore" or not history.get("loss"):
+    st.info("PatchCore n’a pas d’époques : il n’apprend pas par descente de gradient, il mémorise une seule fois les "
+            "caractéristiques des pièces bonnes (banque de patchs). Il n’y a donc pas de courbe d’apprentissage."
+            if curve_meta.get("format") == "patchcore" else "Ce modèle n’a pas d’historique d’entraînement enregistré.")
+else:
+    import altair as alt  # noqa: E402
+
+    SERIES = {"entraînement": "#0A84FF", "validation": "#8944AB"}  # paire validée (daltonisme, contraste)
+    rows = [{"Époque": epoch, "Courbe": name, "Mesure": measure, "Valeur": value}
+            for measure, keys in (("Accuracy", ("accuracy", "val_accuracy")), ("Perte (loss)", ("loss", "val_loss")))
+            for name, key in zip(SERIES, keys)
+            for epoch, value in enumerate(history.get(key) or [], start=1)]
+    curves = pd.DataFrame(rows)
+
+    def curve_chart(measure: str) -> alt.Chart:
+        data = curves[curves["Mesure"] == measure]
+        present = [name for name in SERIES if name in set(data["Courbe"])]  # YOLO : pas d'accuracy d'entraînement
+        base = alt.Chart(data).encode(
+            x=alt.X("Époque:Q", axis=alt.Axis(tickMinStep=1, format="d", grid=False), title="Époque"),
+            y=alt.Y("Valeur:Q", scale=alt.Scale(zero=False), title=measure),
+            color=alt.Color("Courbe:N", scale=alt.Scale(domain=present, range=[SERIES[n] for n in present]),
+                            legend=alt.Legend(orient="top", title=None)),
+            tooltip=["Courbe", "Époque", alt.Tooltip("Valeur:Q", format=".4f")])
+        # Fond transparent : le cadre arrondi du thème sert de fond (sinon le fond du graphique déborde du cadre).
+        return (base.mark_line(strokeWidth=2) + base.mark_point(filled=True, size=64)).properties(
+            title=measure, height=280).configure(background="transparent").configure_view(strokeWidth=0)
+
+    left, right = st.columns(2)
+    left.altair_chart(curve_chart("Accuracy"), width="stretch")
+    right.altair_chart(curve_chart("Perte (loss)"), width="stretch")
+    if curve_meta.get("format") == "yolo":
+        st.caption("YOLO11n-cls : Ultralytics ne mesure pas l’accuracy sur l’entraînement, seule la validation est "
+                   "tracée à gauche.")
+    with st.expander("Valeurs par époque (tableau)"):
+        st.dataframe(curves.pivot_table(index="Époque", columns=["Mesure", "Courbe"], values="Valeur").round(4),
+                     width="stretch")
+
 # ---------- Comparaison ----------
 st.divider()
 st.subheader("Comparaison des modèles")

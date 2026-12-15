@@ -26,20 +26,23 @@ def get_bundle(path: Path) -> ModelBundle:
 CHOSEN_MODEL, SHOW_ALL_VERSIONS = "modele_choisi", "modeles_toutes_versions"
 
 
-def choose_model(models: list[Path]) -> Path:
-    """Liste « Modèle » de la barre latérale : un modèle par architecture (noms lisibles, conseillé en premier),
-    ou toutes les versions si la case est cochée. Le choix est mémorisé d'une page à l'autre."""
+def choose_model(models: list[Path], container=None, prefix: str = "") -> Path:
+    """Liste « Modèle » : un modèle par architecture (noms lisibles, conseillé en premier), ou toutes les versions
+    si la case est cochée. Le choix est mémorisé d'une page à l'autre. `container` : barre latérale par défaut ;
+    `prefix` : clés à part (ex. courbes de la page Évaluation, sans toucher au choix des pages Contrôle et Tri)."""
+    container = container or st.sidebar
+    chosen_key, show_all_key = f"{prefix}{CHOSEN_MODEL}", f"{prefix}{SHOW_ALL_VERSIONS}"
     from src.repositories.artifacts import load_metadata
     from src.services.model_catalog import (RECOMMENDED_ARCHITECTURE, all_models, default_models, entry,
                                             long_labels, short_label)
 
     entries = [entry(p, load_metadata(p) or {}) for p in models]
-    show_all = st.sidebar.checkbox("Afficher toutes les versions", value=st.session_state.get(SHOW_ALL_VERSIONS, False),
-                                   key="widget_toutes_versions",
+    show_all = container.checkbox("Afficher toutes les versions", value=st.session_state.get(show_all_key, False),
+                                  key=f"{prefix}widget_toutes_versions",
                                    help="Décoché : un modèle par architecture, le plus récent entraîné sur le dataset "
                                         "complet (sinon le plus récent). Coché : tous les modèles (seeds, tailles de "
                                         "dataset, appareils).")
-    st.session_state[SHOW_ALL_VERSIONS] = show_all
+    st.session_state[show_all_key] = show_all
     if show_all:
         shown = all_models(entries)
         labels = {str(p): label for p, label in long_labels(shown).items()}
@@ -49,14 +52,14 @@ def choose_model(models: list[Path]) -> Path:
                                                  RECOMMENDED_ARCHITECTURE else "")
                   for i, e in enumerate(shown)}
     options = [str(e.path) for e in shown]
-    remembered = st.session_state.get(CHOSEN_MODEL)
+    remembered = st.session_state.get(chosen_key)
     if remembered not in options:
         # Version masquée par la vue simple : on garde au moins son architecture.
         arch = next((e.architecture for e in entries if str(e.path) == remembered), None)
         remembered = next((str(e.path) for e in shown if e.architecture == arch), options[0])
-    choice = st.sidebar.selectbox("Modèle", options, index=options.index(remembered), format_func=labels.get,
-                                  key=f"widget_modele_{'tous' if show_all else 'simple'}")
-    st.session_state[CHOSEN_MODEL] = choice
+    choice = container.selectbox("Modèle", options, index=options.index(remembered), format_func=labels.get,
+                                 key=f"{prefix}widget_modele_{'tous' if show_all else 'simple'}")
+    st.session_state[chosen_key] = choice
     return Path(choice)
 
 
